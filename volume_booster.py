@@ -16,9 +16,9 @@ Controls:
 
 import os
 import re
-import shutil
 import subprocess
 import sys
+import time
 
 from PyQt6.QtCore import Qt, QTimer, QPoint, QPointF, QRectF
 from PyQt6.QtGui import QIcon, QPixmap, QPainter, QColor, QFont, QPainterPath, QPen, QPolygon, QPolygonF
@@ -111,10 +111,9 @@ def _autostart_path() -> str:
 
 
 def _executable_path() -> str:
-    exe = sys.argv[0]
-    if not os.path.isabs(exe):
-        exe = shutil.which(exe) or os.path.abspath(exe)
-    return os.path.realpath(exe)
+    # Use __file__ (the script's real location), not sys.argv[0], which can be
+    # "-c" (python3 -c ...) or empty and would write a broken autostart Exec.
+    return os.path.realpath(os.path.abspath(__file__))
 
 
 def autostart_enabled() -> bool:
@@ -316,9 +315,20 @@ class VolumeBooster(QApplication):
         self.setQuitOnLastWindowClosed(False)
         self.setApplicationName("Volume Booster")
 
-        if not QSystemTrayIcon.isSystemTrayAvailable():
-            print("No system tray available on this desktop.", file=sys.stderr)
-            sys.exit(1)
+        # The system tray (StatusNotifier host on KDE) is often not ready yet
+        # when we autostart at login, which previously made us exit immediately.
+        # Wait for it briefly instead of giving up and closing.
+        tray_wait = 30.0
+        deadline = time.time() + tray_wait
+        while not QSystemTrayIcon.isSystemTrayAvailable():
+            if time.time() >= deadline:
+                print(
+                    f"No system tray available on this desktop after {tray_wait:.0f}s.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            self.processEvents()
+            time.sleep(0.5)
 
         self.audio = Audio()
         self.current_pct = self.audio.get_volume()
