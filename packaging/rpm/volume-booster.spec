@@ -1,5 +1,5 @@
 Name:           volume-booster
-Version:        1.1.4
+Version:        1.1.5
 Release:        1%{?dist}
 Summary:        System tray volume booster for quiet audio
 License:        MIT
@@ -55,7 +55,10 @@ done
 %{_datadir}/icons/hicolor/512x512/apps/volume-booster.png
 
 %changelog
+* Mon Dec 07 2026 Vanguard Arts SRL <https://vanguardarts.vip/> - 1.1.5-1
+- Fix startup reliability: robust executable path and wait for the system tray at login.
 * Sat Nov 21 2026 Vanguard Arts SRL <https://vanguardarts.vip/> - 1.1.4-1
+- Simplify the support/contact link in the README.
 * Fri Nov 20 2026 Vanguard Arts SRL <https://vanguardarts.vip/> - 1.1.3-1
 - Correct project website and support contact info.
 * Fri Nov 20 2026 Vanguard Arts SRL <https://vanguardarts.vip/> - 1.1.2-1
