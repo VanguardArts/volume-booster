@@ -163,11 +163,14 @@ sign in.
 ## Uninstall
 
 ```bash
-./uninstall.sh                      # portable install
-sudo apt remove volume-booster      # .deb
-sudo dnf remove volume-booster      # .rpm (Fedora/RHEL)
-sudo zypper remove volume-booster   # .rpm (openSUSE)
+./uninstall.sh                         # portable install
+sudo apt remove volume-booster         # .deb
+sudo dnf remove volume-booster         # .rpm (Fedora/RHEL)
+sudo zypper remove volume-booster      # .rpm (openSUSE)
+sudo pacman -R volume-booster          # PKGBUILD / AUR
+nix profile remove volume-booster      # NixOS / Nix (if installed via `nix profile`)
 flatpak uninstall com.vanguardarts.VolumeBooster
+rm ./volume-booster-x86_64.AppImage    # AppImage — just delete the file
 ```
 
 ## Building the installers
