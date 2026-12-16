@@ -71,12 +71,12 @@ Every major distro family is covered:
 | Fedora                            | `.rpm`                                                       |
 | RHEL / Rocky / Alma               | `.rpm`                                                       |
 | openSUSE Leap / Tumbleweed        | `.rpm`                                                       |
-| Arch / Manjaro                    | `PKGBUILD` (and AUR)                                         |
+| Arch / Manjaro                    | `PKGBUILD`                                                   |
 | NixOS                             | `flake.nix`                                                  |
-| Universal (any distro)            | `Flatpak` or `AppImage`                                      |
+| Universal (any distro)            | `Flatpak` or `AppImage` (build from source)                  |
 | Any Linux (no root)               | `install.sh` portable installer                              |
 
-Prebuilt artifacts are on the
+Prebuilt `.deb` and `.rpm` packages are on the
 [releases](https://github.com/VanguardArts/volume-booster/releases) page.
 
 ### Debian / Ubuntu
@@ -114,15 +114,21 @@ nix profile install github:VanguardArts/volume-booster
 
 ### Flatpak (universal)
 
+Not attached to releases; build it first.
+
 ```bash
-flatpak install ./volume-booster.flatpak
+make flatpak
+flatpak install ./build/flatpak/volume-booster.flatpak
 ```
 
 ### AppImage (universal)
 
+Not attached to releases; build it first.
+
 ```bash
-chmod +x ./volume-booster-x86_64.AppImage
-./volume-booster-x86_64.AppImage
+make appimage
+chmod +x ./build/appimage/*.AppImage
+./build/appimage/*.AppImage
 ```
 
 ### Portable installer (any distro, no root)
@@ -167,10 +173,10 @@ sign in.
 sudo apt remove volume-booster         # .deb
 sudo dnf remove volume-booster         # .rpm (Fedora/RHEL)
 sudo zypper remove volume-booster      # .rpm (openSUSE)
-sudo pacman -R volume-booster          # PKGBUILD / AUR
+sudo pacman -R volume-booster          # PKGBUILD
 nix profile remove volume-booster      # NixOS / Nix (if installed via `nix profile`)
 flatpak uninstall com.vanguardarts.VolumeBooster
-rm ./volume-booster-x86_64.AppImage    # AppImage — just delete the file
+# AppImage: just delete the .AppImage file
 ```
 
 ## Building the installers
@@ -186,11 +192,13 @@ make appimage  # -> build/appimage/*.AppImage            (best run in CI)
 See `scripts/` for the individual build scripts and `.github/workflows/release.yml`
 for the CI-driven release pipeline (builds `.deb` and `.rpm` on every `v*` tag).
 
-## Website & Support
-
-- **Website:** https://vanguardarts.vip/
-- **Support:** [https://vanguardarts.vip/contact](https://vanguardarts.vip/contact)
-
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 [Vanguard Arts SRL](https://vanguardarts.vip/).
+
+## Vanguard Arts
+
+Volume Booster is made by **Vanguard Arts SRL**.
+
+- **Website:** https://vanguardarts.vip/
+- **Contact and support:** https://vanguardarts.vip/contact
